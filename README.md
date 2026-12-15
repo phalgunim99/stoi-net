@@ -37,7 +37,7 @@ Two tests with 890 recordings. LCC is the correlation with the true STOI (1 is p
    The rebuilt models give the same output as the original Keras models (difference below 0.000001 on a test input).
 2. **A hidden change in Keras.** The setup file lists Keras 2.2.4, but the models were saved with 2.3.1. Version 2.3 changed
    the default gate function of the LSTM from `hard_sigmoid` to `sigmoid`. With the listed version, the test script would load
-   the weights without an error and calculate different scores.
+   the weights without an error and calculate slightly different scores (0.007 to 0.026 on average, at most 0.19).
 3. **The memory of the LSTM is mostly switched off.** The training code has `recurrent_constraint=max_norm(0.00001)`, so the weights that carry
    the last output to the next frame are practically zero in all three published models. The own training leaves this limit out.
 4. **Missing data.** The model was trained on WSJ, which needs a licence, and the file lists are not in the repository.
